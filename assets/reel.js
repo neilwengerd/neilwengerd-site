@@ -12,6 +12,8 @@
     var originals = Array.prototype.slice.call(track.children);
     var n = originals.length;
     if (n < 2) return;
+    /* Case study carousels become a plain vertical stack on phones. */
+    if (root.hasAttribute("data-stack-mobile") && window.matchMedia("(max-width: 800px)").matches) return;
 
     function copy(el) {
       var c = el.cloneNode(true);
