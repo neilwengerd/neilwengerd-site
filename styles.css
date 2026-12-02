@@ -2056,7 +2056,7 @@ p {
   .cs-text .cs-pair--m {
     display: flex;
     order: 0;
-    margin: 32px 0;
+    margin: 100px 0;
   }
 
   .page-case main > .cs-caps-m {
@@ -2070,7 +2070,7 @@ p {
 
   .page-case main > .cs-macfig-m {
     display: block;
-    margin-top: 40px;
+    margin-top: 100px;
   }
 
   .cs-macfig-m img {
@@ -2081,4 +2081,15 @@ p {
   .cs-macfig-m .cs-caption {
     margin-top: 16px;
   }
+}
+
+/* Keep the "meets" label in its own type when the pair sits inside the text column */
+.cs-text p.cs-meets {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
 }
