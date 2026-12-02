@@ -1887,9 +1887,22 @@ p {
   }
 
   .cs-sidelist {
-    margin-top: 32px;
-    column-count: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 20px;
+    row-gap: 16px;
+    align-content: start;
+    margin-top: 32px;
+  }
+
+  .cs-sidelist .cs-group {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .cs-sidelist .cs-group:last-child {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .cs-block {
@@ -1902,7 +1915,8 @@ p {
 
   .cs-block .cs-label {
     order: 0;
-    margin-bottom: 12px;
+    margin-bottom: 4px;
+    padding-top: 0;
   }
 
   .cs-text {
@@ -2022,5 +2036,49 @@ p {
 @media (max-width: 800px) {
   .page-case main > .cs-fig + .cs-fig {
     margin-top: 20px;
+  }
+}
+
+/* Mobile-only reorderings: the duplicates below are hidden on desktop */
+.cs-pair--m,
+.cs-caps-m,
+.cs-macfig-m {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .cs-side .cs-pair,
+  .cs-side .cs-macfig,
+  .cs-fig--capm figcaption {
+    display: none;
+  }
+
+  .cs-text .cs-pair--m {
+    display: flex;
+    order: 0;
+    margin: 32px 0;
+  }
+
+  .page-case main > .cs-caps-m {
+    display: block;
+    margin-top: 24px;
+  }
+
+  .cs-caps-m .cs-caption + .cs-caption {
+    margin-top: 12px;
+  }
+
+  .page-case main > .cs-macfig-m {
+    display: block;
+    margin-top: 40px;
+  }
+
+  .cs-macfig-m img {
+    width: min(210px, 62%);
+    height: auto;
+  }
+
+  .cs-macfig-m .cs-caption {
+    margin-top: 16px;
   }
 }
